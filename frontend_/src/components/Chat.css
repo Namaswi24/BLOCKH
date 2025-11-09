@@ -1,0 +1,204 @@
+/* src/components/Chat.css */
+
+/* Main container for the chat column content */
+.chat-column .card { /* Style the card container if needed */
+  padding: 0; /* Remove padding if live-chat-box adds its own */
+  overflow: hidden; /* Prevent content spillover */
+}
+
+/* Container for the active chat UI */
+.live-chat-box {
+  display: flex;
+  flex-direction: column;
+  height: 600px; /* Default height, adjust as needed */
+  max-height: 75vh; /* Limit height relative to viewport */
+  overflow: hidden; /* Important for containing scrolling */
+  background-color: #ffffff; /* White background for chat area */
+  border: 1px solid #e0e0e0; /* Match card border if needed */
+  border-radius: 8px; /* Match card radius */
+}
+
+.live-chat-box h3 {
+  margin: 0;
+  padding: 15px 20px; /* Add padding */
+  border-bottom: 1px solid #eee;
+  text-align: center;
+  color: #333;
+  font-size: 1.1em;
+  background-color: #f8f9fa; /* Slight header background */
+  border-top-left-radius: 8px; /* Match card radius */
+  border-top-right-radius: 8px;
+}
+
+.live-chat-box h3 span { /* Style for connection status */
+   font-weight: normal;
+}
+
+
+/* Area where messages are displayed */
+.chat-messages-area {
+  flex-grow: 1; /* Takes up available vertical space */
+  overflow-y: auto; /* Enables vertical scrolling ONLY for messages */
+  padding: 15px;
+  background-color: #f9f9f9; /* Slightly off-white background for messages */
+}
+
+/* Individual chat message container */
+.chat-message {
+  margin-bottom: 15px;
+  max-width: 85%; /* Max width for message bubbles */
+  word-wrap: break-word;
+  display: flex; /* Use flex for better control */
+  flex-direction: column; /* Stack sender/text/timestamp */
+}
+
+/* Sender info (for received messages) */
+.chat-message .sender-info {
+  font-size: 0.75em; /* Smaller font */
+  color: #666;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+/* The actual message text bubble */
+.chat-message p.message-text {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 18px; /* More rounded bubbles */
+  font-size: 0.95em;
+  line-height: 1.45;
+  width: fit-content; /* Bubble fits content */
+  max-width: 100%; /* Prevent overflow within parent */
+}
+
+/* Timestamp below the message */
+.chat-message .chat-timestamp {
+  font-size: 0.7em; /* Very small */
+  color: #aaa;
+  margin-top: 5px;
+}
+
+/* Styles for messages sent by the current user */
+.chat-message.mine {
+  align-self: flex-end; /* Align bubble to the right */
+  align-items: flex-end; /* Align content (timestamp) to the right */
+}
+.chat-message.mine p.message-text {
+  background-color: #007bff;
+  color: white;
+  border-bottom-right-radius: 5px; /* Slightly flatten corner */
+}
+
+/* Styles for received messages */
+.chat-message.theirs {
+  align-self: flex-start; /* Align bubble to the left */
+  align-items: flex-start; /* Align content to the left */
+}
+.chat-message.theirs p.message-text {
+  background-color: #e9ecef;
+  color: #333;
+  border-bottom-left-radius: 5px; /* Slightly flatten corner */
+}
+
+/* Styles for system messages */
+.chat-message.system {
+    text-align: center;
+    width: 100%;
+    max-width: 100%;
+    align-self: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.chat-message.system p.message-text, /* Target p if structure changes */
+.chat-message.system { /* Target div directly if p isn't used */
+  background-color: transparent;
+  color: #888;
+  font-style: italic;
+  font-size: 0.85em;
+  padding: 2px;
+}
+.chat-message.system .sender-info,
+.chat-message.system .chat-timestamp {
+    display: none; /* Hide sender/timestamp for system */
+}
+
+
+/* Area containing the input textarea and send button */
+.chat-input-area {
+  display: flex;
+  padding: 15px;
+  border-top: 1px solid #eee;
+  background-color: #f8f9fa; /* Match header background */
+}
+
+.chat-input-area textarea {
+  flex-grow: 1;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 10px 15px;
+  margin-right: 10px;
+  font-size: 0.95em;
+  resize: none; /* Prevent manual resizing */
+  min-height: 40px; /* Ensure minimum height */
+  line-height: 1.4;
+}
+
+.chat-input-area button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  align-self: flex-end; /* Align button to bottom if textarea grows */
+}
+
+.chat-input-area button:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+
+.chat-input-area button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+/* Placeholder text when chat isn't active */
+.chat-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%; /* Take full height of chat column */
+  min-height: 300px; /* Ensure it has some minimum height */
+  text-align: center;
+  color: #6c757d;
+  background-color: #f8f9fa; /* Light background */
+  border-radius: 8px;
+}
+.chat-placeholder h3 {
+    margin-bottom: 10px;
+}
+.chat-placeholder p {
+    max-width: 80%;
+    line-height: 1.5;
+}
+
+
+/* Utility classes possibly used in JobDetail */
+.info-message.chat-backend-note,
+.error-message.chat-backend-note {
+    font-size: 0.8em;
+    text-align: center;
+    margin-top: 5px;
+    padding: 0 15px 10px 15px; /* Padding below */
+}
+.info-message.chat-backend-note { color: #6c757d; }
+.error-message.chat-backend-note { color: #dc3545; } /* Red for errors */
+
+.no-messages {
+    text-align: center;
+    color: #888;
+    padding: 20px;
+    font-style: italic;
+}
